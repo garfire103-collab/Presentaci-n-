@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sala Virtual - Evolución</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #4b6cb7, #182848);
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .pantalla {
+      display: none;
+      padding: 40px;
+      min-height: 100vh;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    .activa { display: block; }
+    button {
+      background: #ff4081;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      margin: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.2s, background 0.3s;
+    }
+    button:hover { transform: scale(1.1); background: #ff79a8; }
+    .botones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #progreso {
+      width: 80%;
+      height: 20px;
+      background: #333;
+      border-radius: 10px;
+      margin: 20px auto;
+      overflow: hidden;
+    }
+    #barra {
+      height: 100%;
+      width: 0%;
+      background: #00e676;
+      transition: width 0.5s ease-in-out;
+    }
+    p {
+      max-width: 700px;
+      margin: 20px auto;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <audio id="clickSound" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+
+  <div id="inicio" class="pantalla activa">
+    <h1>Sala Virtual: Evolución</h1>
+    <p>Explora las teorías sobre el origen y evolución de la vida.</p>
+    <button onclick="mostrar('menu')">Empezar</button>
+  </div>
+
+  <div id="menu" class="pantalla">
+    <h2>Sección 1: El Origen de las Ideas</h2>
+    <div id="progreso"><div id="barra"></div></div>
+    <div class="botones">
+      <button onclick="mostrar('genesp')">🌱 Generación Espontánea</button>
+      <button onclick="mostrar('panspermia')">☄️ Panspermia</button>
+      <button onclick="mostrar('quimio')">⚗️ Teoría Quimiosintética</button>
+      <button onclick="mostrar('lamarck')">📖 Lamarckismo</button>
+      <button onclick="mostrar('darwin')">🦋 Darwin-Wallace</button>
+      <button onclick="mostrar('sintesis')">🧬 Síntesis Moderna</button>
+    </div>
+    <button onclick="mostrar('final')">Finalizar</button>
+  </div>
+
+  <!-- Subpantallas con información ampliada -->
+  <div id="genesp" class="pantalla">
+    <h2>Generación Espontánea</h2>
+    <p>Durante siglos se pensó que la vida podía surgir de la materia inerte. Aristóteles defendía esta idea. Francesco Redi (s. XVII) demostró que los gusanos en la carne provenían de huevos de moscas. Louis Pasteur (s. XIX) confirmó que los microorganismos no aparecían sin contaminación externa, refutando definitivamente la teoría.</p>
+    <button onclick="mostrar('menu')">Volver</button>
+  </div>
+
+  <div id="panspermia" class="pantalla">
+    <h2>Panspermia</h2>
+    <p>Hipótesis que sugiere que la vida llegó a la Tierra desde el espacio exterior. Svante Arrhenius (1903) propuso que esporas viajaban por el cosmos. Estudios modernos han encontrado aminoácidos en meteoritos, lo que refuerza la posibilidad de que los componentes básicos de la vida vinieran del espacio.</p>
+    <button onclick="mostrar('menu')">Volver</button>
+  </div>
+
+  <div id="quimio" class="pantalla">
+    <h2>Teoría Quimiosintética</h2>
+    <p>Oparin y Haldane (década de 1920) plantearon que la atmósfera primitiva, rica en metano, amoníaco y vapor de agua, favoreció la formación de moléculas orgánicas simples. El experimento de Miller-Urey (1953) recreó esas condiciones y logró sintetizar aminoácidos, mostrando cómo la química pudo dar origen a la biología.</p>
+    <button onclick="mostrar('menu')">Volver</button>
+  </div>
+
+  <div id="lamarck" class="pantalla">
+    <h2>Lamarckismo</h2>
+    <p>Jean-Baptiste Lamarck (1809) propuso que los organismos se transformaban por el uso y desuso de órganos, transmitiendo esos cambios a su descendencia. Ejemplo: las jirafas habrían alargado su cuello al estirarse para alcanzar hojas altas. Aunque refutada, fue clave en el desarrollo de la idea de evolución.</p>
+    <button onclick="mostrar('menu')">Volver</button>
+  </div>
+
+  <div id="darwin" class="pantalla">
+    <h2>Darwin-Wallace</h2>
+    <p>Charles Darwin y Alfred Wallace formularon la teoría de la Selección Natural (1859). Los individuos con características más adaptativas sobreviven y dejan más descendencia. Ejemplo: los pinzones de Galápagos, con diferentes formas de pico según su dieta, ilustran cómo la selección natural produce diversidad.</p>
+    <button onclick="mostrar('menu')">Volver</button>
+  </div>
+
+  <div id="sintesis" class="pantalla">
+    <h2>Síntesis Moderna</h2>
+    <p>En el siglo XX, la genética de poblaciones se integró con la teoría evolutiva. La Síntesis Moderna explica cómo mutaciones, recombinaciones y flujo génico generan variabilidad, sobre la cual actúa la selección natural. Autores como Dobzhansky y Mayr consolidaron esta visión, que sigue siendo la base de la biología evolutiva.</p>
+    <button onclick="mostrar('menu')">Volver</button>
+  </div>
+
+  <div id="final" class="pantalla">
+    <h2>¡Gracias por participar!</h2>
+    <p>Fin de la Sección 1.</p>
+    <button onclick="mostrar('inicio')">Reiniciar</button>
+  </div>
+
+  <script>
+    let temas = ["genesp","panspermia","quimio","lamarck","darwin","sintesis"];
+    let progreso = 0;
+
+    function mostrar(id) {
+      document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+      document.getElementById(id).classList.add('activa');
+      document.getElementById('clickSound').play();
+
+      if (temas.includes(id)) {
+        progreso = temas.indexOf(id) + 1;
+        let porcentaje = (progreso / temas.length) * 100;
+        document.getElementById('barra').style.width = porcentaje + "%";
+      }
+      if (id === "inicio") {
+        progreso = 0;
+        document.getElementById('barra').style.width = "0%";
+      }
+    }
+  </script>
+</body>
+</html>
